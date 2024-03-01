@@ -12,9 +12,9 @@ public static List<string> GamemodeList { get; set; } = new List<string>()
 ```
 *Please Note: The gamemode's hashname should be all lowercase*
 ### 2. Creating Gamemode Environment
-Next, you'll need to create the gamemode's environment where the scripts will be placed. Create a new folder in the `gamemodes` folder for client, server, and shared folders. Inside that folder you'll need to create a `main.lua` file (if client) and 2 folders named `modules` and `lib`.
+Next, you'll need to create the gamemode's environment where the scripts will be placed. Create a new folder in the `Turmoil.[Client/Server]/gamemodes` folder and name it after your gamemode. Inside that folder you'll need to create a `Init.cs` file and 2 folders named `modules` and `lib`.
 **Example:**
-![image](https://github.com/Syntx-Github/Project-Turmoil-Docs/assets/46846286/402fd352-047f-4cf4-817c-ba0912021046)
+![image](https://github.com/Syntx-Github/Project-Turmoil-Docs/assets/46846286/6945c318-4560-4613-b6b8-fdc9dda58641)
 
 **For Client Only:**
 
