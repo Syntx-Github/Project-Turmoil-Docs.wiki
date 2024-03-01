@@ -17,6 +17,8 @@ Next, you'll need to create the gamemode's environment where the scripts will be
 
 ![image](https://github.com/Syntx-Github/Project-Turmoil-Docs/assets/46846286/6945c318-4560-4613-b6b8-fdc9dda58641)
 
+**BELOW IS DEPRECATED! WAIT FOR C# DOCUMENTATION
+
 **For Client Only:**
 
 In `main.lua` we will include the necessary events for the gamemode. In this example, I will be using `freeroam` as the hashname.
