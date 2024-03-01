@@ -14,6 +14,7 @@ public static List<string> GamemodeList { get; set; } = new List<string>()
 ### 2. Creating Gamemode Environment
 Next, you'll need to create the gamemode's environment where the scripts will be placed. Create a new folder in the `Turmoil.[Client/Server]/gamemodes` folder and name it after your gamemode. Inside that folder you'll need to create a `Init.cs` file and 2 folders named `modules` and `lib`.
 **Example:**
+
 ![image](https://github.com/Syntx-Github/Project-Turmoil-Docs/assets/46846286/6945c318-4560-4613-b6b8-fdc9dda58641)
 
 **For Client Only:**
