@@ -3,11 +3,12 @@
 ### 1. Identifying Gamemode's Hashname
 Project Turmoil features a modular system which allows for simple and easy implementation of new gamemodes. This is done by first identifying the gamemode's hashname in Project Turmoil's Config:
 
-**Config.lua**
-```lua
-Shared.Config.GamemodeList = { -- list of gamemodes to register in the server. ## REQUIRED FOR THE MODES TO WORK
-    "GAMEMODES_HERE"
-}
+**Turmoil.[Client/Server]/shared/Config.cs**
+```C#
+public static List<string> GamemodeList { get; set; } = new List<string>()
+{
+    "<your_gamemode_here>"
+};
 ```
 *Please Note: The gamemode's hashname should be all lowercase*
 ### 2. Creating Gamemode Environment
