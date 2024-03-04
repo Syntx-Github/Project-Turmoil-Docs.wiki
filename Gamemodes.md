@@ -76,6 +76,47 @@ namespace Turmoil.Client.gamemodes.freeroam // namespace should always be Turmoi
 }
 ```
 
+**SERVER**
+```c#
+using System;
+using CitizenFX.Core;
+using Turmoil.Server.Lib;
+using static Turmoil.Server.Lib.Global;
+
+namespace Turmoil.Server.gamemodes.freeroam // namespace should always be Turmoil.Server.gamemodes.<GAMEMODE>
+{
+    internal class Init : BaseScript
+    {
+        public static string gamemode = "freeroam"; // identify gamemode string here
+
+        [EventHandler("Turmoil:InitializeNewLobby:Freeroam")]
+        private void InitializeFreeroamLobby([FromSource] Player source, int index)
+        {
+            DebugPrint("Freeroam Lobby Loaded!");
+        }
+
+        [EventHandler("Turmoil:InitializeNewPlayer:Freeroam")]
+        private void InitializeFreeroamPlayer(int source, int index)
+        {
+            DebugPrint("Player successfully joined a Freeroam Lobby!");
+            Player player = Players[source];
+            TriggerClientEvent(player, "Turmoil:InitializeMode:Freeroam");
+        }
+
+        public Init() 
+        {
+            ModuleManager.RegisterModuleContainer(gamemode);
+
+            IModule _TestActivity = new TestActivity(); // example module handler
+
+            ModuleManager.AddModule(gamemode, _TestActivity);
+
+            
+        }
+    }
+}
+```
+
 **BELOW IS DEPRECATED! WAIT FOR C# DOCUMENTATION
 
 **For Client Only:**
