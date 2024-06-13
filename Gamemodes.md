@@ -117,55 +117,37 @@ namespace Turmoil.Server.gamemodes.freeroam // namespace should always be Turmoi
 }
 ```
 
-**BELOW IS DEPRECATED! WAIT FOR C# DOCUMENTATION
-
-**For Client Only:**
-
-In `main.lua` we will include the necessary events for the gamemode. In this example, I will be using `freeroam` as the hashname.
-```lua
-local Active = false -- local bool that's toggled when the gamemode is launching/closing to prevent possible duplicate calls.
-
-RegisterNetEvent("Turmoil:InitializeMode:Freeroam") -- For the events, Gamemode hashnames will have their first character capitalized.
-AddEventHandler("Turmoil:InitializeMode:Freeroam", function() 
-    if not Active then
-        InitializeGamemodeEntry("freeroam") -- This function triggers all existing modules for the gamemode.
-        Active = true
-    end
-end)
-
-AddEventHandler("Turmoil:LobbyLeft", function() -- This event is fired when a player leaves the lobby
-    if Active == true then
-        TerminateGamemodeEntry('freeroam') -- This function terminates all existing modules for the gamemode, and clears any data related to the gamemode.
-        Active = false
-    end
-end)
-```
 ### 3. Creating Gamemode Modules
-Creating gamemode modules are very simple. Inside `/gamemodes/<YOUR_GAMEMODE>/modules`, you'll create a new lua file. Each lua file represents a module. To keep things clean, it's recommended to not make more than one module per file. Afterwards, you'll include the code for identifying the module like so:
+Creating gamemode modules are very simple. Inside `/gamemodes/<YOUR_GAMEMODE>/modules`, you'll create a new .cs file. Each .cs file represents a module. To keep things clean, it's recommended to not make more than one module per file. Afterwards, you'll include the code for identifying the module like so:
 
-**Server:**
-```lua
-Citizen.CreateThread(function()
-    _module = GetServerModule("freeroam").New() -- Creates a new module for the gamemode
-    function _module:Initiate() -- script that is loaded when the gamemode server module is initialized
-        -- script here                                 
-    end
-
-    function _module:Kill() -- script that is loaded when the gamemode server module is terminated. 
-        -- script here
-    end
-end)
 ```
-**Client:**
-```lua
-Citizen.CreateThread(function()
-    _module = GetClientModule("freeroam").New() -- Creates a new module for the gamemode
-    function _module:Initiate() -- script that is loaded when the gamemode server module is initialized
-        -- script here
-    end
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Turmoil.Client.Lib;
+using CitizenFX.Core;
 
-    function _module:Kill() -- script that is loaded when the gamemode server module is terminated. 
-       -- script here
-    end
-end)
+using static Turmoil.Client.Lib.Global;
+using static CitizenFX.Core.Native.API;
+
+namespace Turmoil.Client.gamemodes.freeroam // namespace stays the same
+{
+    internal class TestActivity : IModule
+    {
+        private bool Active = false;
+        public void Initiate()
+        {
+            Active = true;
+            DebugPrint("[^5Freeroam^7] Test Module initiated for gamemode " + Init.gamemode);
+        }
+
+        public void Terminate()
+        {
+            Active = false;
+            DebugPrint("[^5Freeroam^7] Test Module terminated for gamemode " + Init.gamemode);
+        }
+    }
+}
 ```
