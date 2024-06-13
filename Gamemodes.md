@@ -120,7 +120,7 @@ namespace Turmoil.Server.gamemodes.freeroam // namespace should always be Turmoi
 ### 3. Creating Gamemode Modules
 Creating gamemode modules are very simple. Inside `/gamemodes/<YOUR_GAMEMODE>/modules`, you'll create a new .cs file. Each .cs file represents a module. To keep things clean, it's recommended to not make more than one module per file. Afterwards, you'll include the code for identifying the module like so:
 
-```
+```cs
 using System;
 using System.Collections.Generic;
 using System.Linq;
